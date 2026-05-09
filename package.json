@@ -1,0 +1,24 @@
+{
+  "name": "static-html-server",
+  "version": "1.0.0",
+  "description": "A simple static HTML server to serve HTML files and handle AJAX requests.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "clean": "rimraf dist",
+    "copy": "cpx \"public/**\" dist",
+    "build": "npm run clean && npm run copy",
+    "build:zip": "npm run build && bestzip static-site.zip dist"
+  },
+  "dependencies": {
+    "express": "^4.17.1"
+  },
+  "devDependencies": {
+    "bestzip": "^2.2.3",
+    "cpx": "^1.5.0",
+    "rimraf": "^3.0.2"
+  },
+  "author": "",
+  "license": "ISC",
+  "keywords": []
+}

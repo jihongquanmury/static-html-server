@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery链式调用练习</title>
+    <style>
+        #myBox {
+            width: 100px;
+            height: 100px;
+            background: lightcoral;
+            display: none; /* 初始隐藏 */
+            margin-bottom: 20px;
+            text-align: center;
+            line-height: 100px;
+            color: white;
+            font-size: 24px;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div id="myBox">Hello</div>
+
+    <button id="animateBtn">链式动画</button>
+
+    <script>
+        // 1. 基础链式调用
+        $(document).ready(function() {
+            $('#animateBtn').bind('click', function() {
+                $.ajax({
+                    url: 'data/data.txt',
+                    type: 'post',
+                    data:   { id: 123 },
+                    success: function(data) {
+                        console.log('AJAX 请求成功，数据：', data);
+                        console.log('parse AJAX 请求成功，数据：', JSON.parse(data));
+                    },
+                });
+            });
+        });
+    </script>
+</body>        
+</html>
